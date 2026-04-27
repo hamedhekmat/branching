@@ -1,0 +1,293 @@
+/* ─── Reset & Base ──────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0e0e12;
+  color: #b0b0c8;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ─── Layout ────────────────────────────────────────────────────────────────── */
+#app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+#controls {
+  width: 230px;
+  min-width: 230px;
+  background: #111118;
+  border-right: 1px solid #222232;
+  padding: 18px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+#canvas-mount {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  background: #0e0e12;
+}
+
+#canvas-mount canvas {
+  display: block;
+}
+
+/* ─── Typography ────────────────────────────────────────────────────────────── */
+#controls h1 {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5050a0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #1c1c2c;
+}
+
+/* ─── Slider groups ─────────────────────────────────────────────────────────── */
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* details/summary replace the old label styling for slider groups */
+details.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+details.control-group > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.68rem;
+  color: #7070a0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  outline: none;
+}
+
+details.control-group > summary::-webkit-details-marker { display: none; }
+
+details.control-group > summary::before {
+  content: '▾';
+  font-size: 0.65rem;
+  color: #404060;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+details.control-group:not([open]) > summary::before {
+  content: '▸';
+}
+
+.control-group label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.68rem;
+  color: #7070a0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ─── Tooltip ────────────────────────────────────────────────────────────────── */
+#tooltip {
+  display: none;
+  position: fixed;
+  background: #13131f;
+  border: 1px solid #2e2e50;
+  color: #7070a0;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.60rem;
+  line-height: 1.5;
+  padding: 5px 8px;
+  max-width: 190px;
+  z-index: 1000;
+  pointer-events: none;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.68rem;
+  color: #7070a0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  accent-color: #5a5aaa;
+  cursor: pointer;
+  width: 12px;
+  height: 12px;
+}
+
+.sublabel {
+  font-size: 0.60rem;
+  color: #404060;
+  margin-top: 2px;
+}
+
+.readout {
+  color: #9090d0;
+  font-size: 0.72rem;
+  min-width: 2.8em;
+  text-align: right;
+  cursor: text;
+  border-bottom: 1px dotted transparent;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.readout:hover {
+  color: #c0c0f0;
+  border-bottom-color: #5050a0;
+}
+
+.readout-input {
+  width: 3.8em;
+  background: #0e0e12;
+  color: #d0d0ff;
+  border: 1px solid #5050a0;
+  font-family: inherit;
+  font-size: 0.72rem;
+  text-align: right;
+  padding: 0 3px;
+  outline: none;
+  /* hide browser spin buttons */
+  -moz-appearance: textfield;
+}
+.readout-input::-webkit-outer-spin-button,
+.readout-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: #2a2a42;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #5a5aaa;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: #8080d0;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: #5a5aaa;
+  cursor: pointer;
+}
+
+/* ─── Select dropdown ──────────────────────────────────────────────────────── */
+select {
+  width: 100%;
+  background: #181826;
+  color: #8888b8;
+  border: 1px solid #2e2e4e;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+select:hover  { border-color: #4a4a78; color: #c0c0e8; }
+select:focus  { outline: none; border-color: #4a4a78; }
+
+/* ─── Buttons ───────────────────────────────────────────────────────────────── */
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+button {
+  background: #181826;
+  color: #8888b8;
+  border: 1px solid #2e2e4e;
+  padding: 7px 10px;
+  font-family: inherit;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+  text-align: left;
+}
+
+button:hover {
+  background: #232338;
+  color: #c0c0e8;
+  border-color: #4a4a78;
+}
+
+button:active {
+  background: #2e2e50;
+}
+
+/* Active state: used for Play and Mode-Seed */
+button.active {
+  background: #252545;
+  color: #d0d0ff;
+  border-color: #6060c0;
+}
+
+#btn-mode {
+  border-color: #3a3a68;
+  margin-top: 2px;
+}
+
+/* ─── Status ────────────────────────────────────────────────────────────────── */
+#status {
+  font-size: 0.62rem;
+  color: #4a4a70;
+  line-height: 1.6;
+  margin-top: auto;
+}
+
+#hint {
+  font-size: 0.60rem;
+  color: #333355;
+  line-height: 1.6;
+  padding-top: 6px;
+  border-top: 1px solid #1a1a2a;
+}

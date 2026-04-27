@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Colonization</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- p5.js for canvas rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+  <!-- Tone.js for generative audio -->
+  <script src="https://cdn.jsdelivr.net/npm/tone@14.7.77/build/Tone.js"></script>
+</head>
+<body>
+  <div id="app">
+
+    <aside id="controls">
+      <h1>Space Colonization</h1>
+
+      <details class="control-group" open>
+        <summary data-tip="How far a node can see attractors. Larger = smoother, more gradual curves but slower to compute.">Attraction Radius <span class="readout" id="rd-attraction">150</span></summary>
+        <input type="range" id="sl-attraction" min="20" max="400" value="150" step="1">
+      </details>
+
+      <details class="control-group" open>
+        <summary data-tip="How close a branch must get to consume an attractor. Smaller = tighter near-loops in closed venation mode.">Kill Radius <span class="readout" id="rd-kill">10</span></summary>
+        <input type="range" id="sl-kill" min="2" max="40" value="10" step="1">
+      </details>
+
+      <details class="control-group" open>
+        <summary data-tip="Length of each branch segment per step. Larger = coarser, faster growth with less curvature detail.">Segment Length <span class="readout" id="rd-segment">8</span></summary>
+        <input type="range" id="sl-segment" min="2" max="20" value="8" step="1">
+      </details>
+
+      <details class="control-group" open>
+        <summary data-tip="Algorithm steps computed per frame. Higher = faster growth but heavier CPU load per frame.">Growth Speed <span class="readout" id="rd-speed">1</span></summary>
+        <input type="range" id="sl-speed" min="1" max="10" value="1" step="1">
+      </details>
+
+      <details class="control-group" open>
+        <summary data-tip="Master output volume in decibels. −40 dB is near-silent; 0 dB is maximum.">Volume (dB) <span class="readout" id="rd-volume">-12</span></summary>
+        <input type="range" id="sl-volume" min="-40" max="0" value="-12" step="1">
+      </details>
+
+      <details class="control-group" open>
+        <summary data-tip="Directional bias added to each growth step. Negative = grows upward (light). Positive = grows downward (gravity).">Tropism <span class="readout" id="rd-tropism">0.00</span></summary>
+        <input type="range" id="sl-tropism" min="-1" max="1" value="0" step="0.05">
+        <div class="sublabel">− up (light) &nbsp;·&nbsp; + down (gravity)</div>
+      </details>
+
+      <details class="control-group" open>
+        <summary data-tip="Number of attractors placed by the Randomize button. More = denser, bushier growth.">Attractor Count <span class="readout" id="rd-attractors">200</span></summary>
+        <input type="range" id="sl-attractors" min="10" max="600" value="200" step="10">
+      </details>
+
+      <details class="control-group" open>
+        <summary data-tip="Radius of the paint brush when clicking or dragging to place attractors on the canvas.">Brush Size <span class="readout" id="rd-brush">20</span></summary>
+        <input type="range" id="sl-brush" min="1" max="120" value="20" step="1">
+        <div class="sublabel">drag to paint attractors</div>
+      </details>
+
+      <details class="control-group" open>
+        <summary data-tip="Open: each attractor claimed by the single closest branch. Closed: multiple branches converge toward the same attractor, forming near-loops.">Venation Mode</summary>
+        <select id="sel-venation">
+          <option value="open">Open — sparse / branching</option>
+          <option value="closed">Closed — dense / filled</option>
+        </select>
+      </details>
+
+      <details class="control-group" open>
+        <summary data-tip="Constrains where randomized attractors are placed. Pick a shape that matches your desired tree silhouette.">Bounding Shape</summary>
+        <select id="sel-shape">
+          <option value="none">None</option>
+          <option value="circle">Circle</option>
+          <option value="leaf">Leaf</option>
+          <option value="rectangle">Rectangle</option>
+        </select>
+      </details>
+
+      <div class="control-group">
+        <label class="checkbox-label" data-tip="Uninfluenced tips spontaneously fork at ±30°, growing into empty space and creating fractal-like self-similar structure.">
+          <input type="checkbox" id="cb-tipsplit"> Tip Splitting
+        </label>
+      </div>
+
+      <div class="control-group">
+        <label class="checkbox-label" data-tip="Uses exponent ⅓ instead of ½ for branch thickness — trunks taper faster, producing a more naturalistic branching silhouette.">
+          <input type="checkbox" id="cb-murray" checked> Murray's Law Thickness
+        </label>
+      </div>
+
+      <div class="btn-group">
+        <button id="btn-play">Play</button>
+        <button id="btn-reset">Reset</button>
+        <button id="btn-clear">Clear All</button>
+        <button id="btn-randomize">Randomize Attractors</button>
+        <button id="btn-mode">Mode: Place Attractor</button>
+      </div>
+
+      <div id="status"></div>
+      <div id="hint">Click canvas to place.<br>Right-click removes nearest attractor.</div>
+    </aside>
+
+    <!-- p5 sketch mounts here -->
+    <div id="canvas-mount"></div>
+
+  </div>
+  <script src="sketch.js"></script>
+</body>
+</html>
